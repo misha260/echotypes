@@ -75,10 +75,10 @@ function card(){
   post.querySelector('.controls').hidden=!unfolded
  }
  letter.onclick=()=>{unfolded=!unfolded;fold()};fold()
- g.drawImage(leaf,0,0,1400,758);g.font="46px hand";g.fillText("fābula HQ · 11.12",980,80)
+ g.drawImage(leaf,0,0,1400,758);g.font="46px hand";g.fillText("FABULA HQ · 11.12",980,80)
  g.drawImage(logo,96,80,290,586)
  g.textAlign='center';g.fillStyle=['#bf2119','#18623a','#353a78','#a32850'][i%4]
- g.font='86px hand';g.fillText('echo.types',830,196)
+ g.font='86px hand';g.fillText('echotypes',830,196)
  g.fillStyle='#171715';g.font='137px ru,hand'
  wishes[i].forEach((v,j)=>g.fillText(v,844,390+j*151,806))
  dl.onclick=()=>{let a=document.createElement('a');a.download='echo-'+i+'.png';a.href=cv.toDataURL();a.click()}
@@ -89,5 +89,5 @@ function flake(x,y,fall){let el=document.body.appendChild(document.createElement
  el.animate([{opacity:.9},{transform:'translate(24px,'+(fall?110:3)+'vh) rotate(160deg)',opacity:fall?.7:0}],fall?4500+Math.random()*3000:680).onfinish=()=>el.remove()}
 function toggle(){snow.textContent='снег '+(active?'вкл':'выкл');document.querySelectorAll('.flake').forEach(el=>el.remove());last=performance.now()}
 snow.onclick=()=>{active=!active;toggle()};toggle()
-setInterval(()=>{if(active&&!document.hidden&&(performance.now()-last)%24000<8000)flake(Math.random()*innerWidth,-24,true)},220)
+setInterval(()=>{if(active&&!document.hidden&&(performance.now()-last)%24000<8000)flake(Math.random()*innerWidth,-24,true)},220 / 1.5)
 let prev=0;window.onpointermove=e=>{if(active&&e.pointerType==='mouse'&&performance.now()-prev>55){prev=performance.now();flake(e.clientX,e.clientY,false)}}

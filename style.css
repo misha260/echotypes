@@ -145,3 +145,9 @@ section,#tree{margin-top:155px}
 .mail[open] summary span{display:none}.mail[open] summary small{display:block;font-size:0}.mail[open] summary small::after{content:"Закрыть";font:22px ru}
 #rows .artist img{width:100%;height:100%;object-fit:contain}
 @media(max-width:760px){.ticket-buy{min-height:74px;min-width:min(250px,88%);font-size:44px;padding:12px 32px}}
+.venue .fabula{display:inline-block;font:clamp(38px,5vw,68px)/1.1 hand;-webkit-text-stroke:.25px currentColor;transform:rotate(-2deg)}
+#shop{position:relative;isolation:isolate;padding:4% 3% 6%;background:url(leaf.webp) center/100% 100%;filter:drop-shadow(2px 6px 5px #24201926)}
+#shop:before{content:"";position:absolute;left:2%;top:1%;width:15%;aspect-ratio:1;background:url(loop-tape.webp) center/contain no-repeat;pointer-events:none;transform:rotate(-15deg)}
+#shop .tee{background:transparent}
+#shop .order{background:transparent url(charcoal.webp) center/100% 100%;clip-path:none;padding:17px 38px}
+@media(max-width:760px){.venue .fabula{display:block;margin-bottom:12px}#shop{padding:26px 4% 32px}#shop h2{margin-bottom:34px}}
