@@ -9,21 +9,13 @@ for(let i of [8,28,29]){
  trio.append(profile(i))
  let a=profile(i);a.textContent='';credits.append(a)
 }
-const around=[0,1,2,3,6,10,9,18]
-const below=layers.map((_,i)=>i).filter(i=>!around.includes(i))
 layers.forEach((layer,i)=>{
  const a=profile(i),j=Math.floor(i/2),sign=i%2?1:-1
  a.className='artist'+(i===27?' handle':'')
  a.style.cssText='--x:'+ (50+sign*(21+Math.min(10,j*1.25)+(i*7%9)))+'%;--m:'+(50+sign*(28+Math.min(5,j)+(i*3%4)))+'%;--tilt:'+((i*7%11)-5)+'deg;top:'+((j+.48+(i*7%5)*.045)*100/14)+'%'
  if(layer){
- let img=new Image();img.alt=artists[i][0];img.loading='lazy';img.src=layer+'.webp';a.replaceChildren(img)
+ let img=new Image();img.alt=artists[i][0];img.onload=()=>a.replaceChildren(img);img.src=layer+'.webp'
  }else if(i===27)a.innerHTML='unknwn.<wbr>user296765771'
- const k=around.indexOf(i)
- if(k>=0){
-  a.classList.add('flank')
-  a.style.setProperty('--side',k%2?'1':'-1')
-  a.style.setProperty('--level',Math.floor(k/2))
- }else a.style.order=below.indexOf(i)+1
  rows.append(a)
 })
 ;[0,1,2].forEach(i=>{
