@@ -74,11 +74,11 @@ function drawWish(){
 const wishIndex=drawWish()
 function card(){
  const i=wishIndex
- post.innerHTML='<button class="letter" aria-expanded="false"><canvas width="1400" height="758"></canvas><span></span></button><div class="controls"><button class="order" id="save">Скачать PNG ↓</button></div>'
+ post.innerHTML='<button class="letter" aria-expanded="false"><canvas width="1400" height="758"></canvas><span></span></button><div class="controls"><button class="order" id="save">Скачать PNG</button></div>'
  const cv=post.querySelector('canvas'),g=cv.getContext('2d'),letter=post.querySelector('.letter'),dl=post.querySelector('#save')
  function fold(){
   letter.setAttribute('aria-expanded',String(unfolded))
-  letter.querySelector('span').textContent=unfolded?'убрать в конверт':'достань открытку ↑'
+  letter.querySelector('span').textContent=unfolded?'убрать в конверт':'достань открытку'
   letter.setAttribute('aria-label',unfolded?wishes[i].join(' ')+' Убрать в конверт':'Достать открытку')
   post.querySelector('.controls').hidden=!unfolded
  }
@@ -93,9 +93,9 @@ function card(){
 }
 Promise.all([leaf.decode(),logo.decode(),document.fonts.load('137px ru','Пусть'),document.fonts.load('86px hand')]).then(()=>card()).catch(()=>{post.textContent='Обнови страницу, чтобы загрузить открытки.'})
 let active=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0
-function flake(x,y,fall){let el=document.body.appendChild(document.createElement('span'));el.className=fall?'flake powder':'flake';el.textContent=fall?'':'✳︎';el.style.cssText='left:'+x+'px;top:'+y+'px;'+(fall?'--diameter:'+(3+Math.random()*5)+'px':'color:#dc2820')
+function flake(x,y,fall){let el=document.body.appendChild(document.createElement('span'));el.className=fall?'flake powder':'flake';el.textContent='';el.style.cssText='left:'+x+'px;top:'+y+'px;'+(fall?'--diameter:'+(3+Math.random()*5)+'px':'color:#dc2820')
  el.animate([{opacity:.9},{transform:'translate(24px,'+(fall?110:3)+'vh) rotate(160deg)',opacity:fall?.7:0}],fall?4500+Math.random()*3000:680).onfinish=()=>el.remove()}
-function toggle(){snow.textContent='снег '+(active?'●':'○');document.querySelectorAll('.flake').forEach(el=>el.remove());last=performance.now()}
+function toggle(){snow.textContent='снег '+(active?'вкл':'выкл');document.querySelectorAll('.flake').forEach(el=>el.remove());last=performance.now()}
 snow.onclick=()=>{active=!active;toggle()};toggle()
 setInterval(()=>{if(active&&!document.hidden&&(performance.now()-last)%24000<8000)flake(Math.random()*innerWidth,-24,true)},220)
 let prev=0;window.onpointermove=e=>{if(active&&e.pointerType==='mouse'&&performance.now()-prev>55){prev=performance.now();flake(e.clientX,e.clientY,false)}}
