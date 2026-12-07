@@ -89,5 +89,5 @@ function flake(x,y,fall){let el=document.body.appendChild(document.createElement
  el.animate([{opacity:.9},{transform:'translate(24px,'+(fall?110:3)+'vh) rotate(160deg)',opacity:fall?.7:0}],fall?4500+Math.random()*3000:680).onfinish=()=>el.remove()}
 function toggle(){snow.textContent='снег '+(active?'вкл':'выкл');document.querySelectorAll('.flake').forEach(el=>el.remove());last=performance.now()}
 snow.onclick=()=>{active=!active;toggle()};toggle()
-setInterval(()=>{if(active&&!document.hidden&&(performance.now()-last)%24000<8000)flake(Math.random()*innerWidth,-24,true)},220 / 1.5)
+setInterval(()=>{if(active&&!document.hidden&&(performance.now()-last)%24000<8000)flake(Math.random()*innerWidth,-24,true)},220 / 3)
 let prev=0;window.onpointermove=e=>{if(active&&e.pointerType==='mouse'&&performance.now()-prev>55){prev=performance.now();flake(e.clientX,e.clientY,false)}}
