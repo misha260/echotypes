@@ -26,20 +26,14 @@ layers.forEach((layer,i)=>{
  }else a.style.order=below.indexOf(i)+1
  rows.append(a)
 })
-Object.values(promos).forEach((code,i)=>{
+;[0,1,2].forEach(i=>{
  const b=presents.appendChild(document.createElement('button'))
  b.setAttribute('aria-label','Подарок '+(i+1))
  b.innerHTML='<img loading="lazy" src="present.svg" alt="">'
- b.onclick=()=>{localStorage.promo=code;sync();found.textContent='Тестовый код '+code+' · без скидки'}
+ b.onclick=()=>b.animate([{rotate:"-6deg"},{rotate:"12deg"},{rotate:"0deg"}],300)
 })
 shirts.innerHTML='<div class="tee"><a href="'+photos.black+'" target="_blank" rel="noopener"><img width="1280" height="1221" loading="lazy" alt="Чёрная футболка Echotypes, открыть фото" src="'+photos.black+'"></a></div><a class="order" target="_blank" rel="noopener">Оставь предзаказ <span class="fairy">Telegram</span></a>'
-function sync(){
- let promo;try{promo=localStorage.promo}catch{}
- const code=Object.values(promos).includes(promo)?promo:''
- const msg='Привет! Хочу предзаказать чёрную футболку echo.types.'+(code?' Тестовый код '+code+'.':'')
- shirts.querySelector('.order').href='https://t.me/'+(telegramRecipient?telegramRecipient+'?':'share/url?url=echo.types&')+'text='+encodeURIComponent(msg)
-}
-sync()
+shirts.querySelector('.order').href='https://t.me/kidmelt'
 const mask=document.createElement('canvas'),ctx=mask.getContext('2d',{willReadFrequently:true})
 logo.decode().then(()=>{mask.width=logo.naturalWidth;mask.height=logo.naturalHeight;ctx.drawImage(logo,0,0)})
 function dot(x,y,d,cls){
@@ -89,7 +83,7 @@ function card(){
   post.querySelector('.controls').hidden=!unfolded
  }
  letter.onclick=()=>{unfolded=!unfolded;fold()};fold()
- g.drawImage(leaf,0,0,1400,758)
+ g.drawImage(leaf,0,0,1400,758);g.font="46px hand";g.fillText("fābula HQ · 11.12",980,80)
  g.drawImage(logo,96,80,290,586)
  g.textAlign='center';g.fillStyle=['#bf2119','#18623a','#353a78','#a32850'][i%4]
  g.font='86px hand';g.fillText('echo.types',830,196)
