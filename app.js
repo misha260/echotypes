@@ -24,7 +24,7 @@ layers.forEach((layer,i)=>{
  b.innerHTML='<img loading="lazy" src="present.svg" alt="">'
  b.onclick=()=>b.animate([{rotate:"-6deg"},{rotate:"12deg"},{rotate:"0deg"}],300)
 })
-shirts.innerHTML='<div class="tee"><a href="'+photos.black+'" target="_blank" rel="noopener"><img width="1280" height="1221" loading="lazy" alt="Чёрная футболка Echotypes, открыть фото" src="'+photos.black+'"></a></div><a class="order" target="_blank" rel="noopener">Оставь предзаказ <span class="fairy">Telegram</span></a>'
+shirts.innerHTML='<div class="tee"><a href="'+photos.black+'" target="_blank" rel="noopener"><img width="1440" height="1440" loading="lazy" alt="Чёрная футболка Echotypes, открыть фото" src="'+photos.black+'"></a></div><a class="order" target="_blank" rel="noopener">Оставь предзаказ <span class="fairy">Telegram</span></a>'
 shirts.querySelector('.order').href='https://t.me/kidmelt'
 const mask=document.createElement('canvas'),ctx=mask.getContext('2d',{willReadFrequently:true})
 logo.decode().then(()=>{mask.width=logo.naturalWidth;mask.height=logo.naturalHeight;ctx.drawImage(logo,0,0)})

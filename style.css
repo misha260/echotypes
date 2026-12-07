@@ -151,3 +151,7 @@ section,#tree{margin-top:155px}
 #shop .tee{background:transparent}
 #shop .order{background:transparent url(charcoal.webp) center/100% 100%;clip-path:none;padding:17px 38px}
 @media(max-width:760px){.venue .fabula{display:block;margin-bottom:12px}#shop{padding:26px 4% 32px}#shop h2{margin-bottom:34px}}
+#shop .tee{isolation:isolate;position:relative;width:min(100%,760px);background:url(fireworks.webp) left center/auto 82% no-repeat,url(fireworks.webp) right 25%/auto 64% no-repeat;padding:0}
+#shop .tee img{position:relative;width:89%;mix-blend-mode:normal}
+@media(max-width:760px){#shop .tee img{width:100%}}
+@media(prefers-reduced-motion:reduce){#shop .tee{background-image:none}}
