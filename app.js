@@ -13,8 +13,8 @@ layers.forEach((layer,i)=>{
  const a=profile(i),j=Math.floor(i/2),sign=i%2?1:-1
  a.className='artist'+(i===27?' handle':'')
  a.style.cssText='--x:'+ (50+sign*(21+Math.min(10,j*1.25)+(i*7%9)))+'%;--m:'+(50+sign*(28+Math.min(5,j)+(i*3%4)))+'%;--tilt:'+((i*7%11)-5)+'deg;top:'+((j+.48+(i*7%5)*.045)*100/14)+'%'
- if(layer){
- let img=new Image();img.alt=artists[i][0];img.onload=()=>a.replaceChildren(img);img.src=layer+'.webp'
+ if(layer || artists[i][0] === "dj orz"){
+ let img=new Image();img.alt=artists[i][0];img.onload=()=>a.replaceChildren(img);img.src=layer ? layer+'.webp' : 'dj-orz.webp'
  }else if(i===27)a.innerHTML='unknwn.<wbr>user296765771'
  rows.append(a)
 })
