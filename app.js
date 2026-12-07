@@ -109,10 +109,12 @@ function card(){
  dl.onclick=()=>{let a=document.createElement('a');a.download='echo-'+i+'.png';a.href=cv.toDataURL();a.click()}
 }
 Promise.all([leaf.decode(),logo.decode(),document.fonts.load('137px ru','Пусть'),document.fonts.load('86px hand')]).then(()=>card()).catch(()=>{post.textContent='Обнови страницу, чтобы загрузить открытки.'})
-let active=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0
+let active=!matchMedia('(prefers-reduced-motion:reduce)').matches
 function flake(x,y,fall){let el=document.body.appendChild(document.createElement('span'));el.className=fall?'flake powder':'flake';el.textContent='';el.style.cssText='left:'+x+'px;top:'+y+'px;'+(fall?'--diameter:'+(3+Math.random()*5)+'px':'color:#dc2820')
  el.animate([{opacity:.9},{transform:'translate(24px,'+(fall?110:3)+'vh) rotate(160deg)',opacity:fall?.7:0}],fall?4500+Math.random()*3000:680).onfinish=()=>el.remove()}
-function toggle(){snow.textContent='снег '+(active?'вкл':'выкл');document.querySelectorAll('.flake').forEach(el=>el.remove());last=performance.now()}
+function toggle(){snow.textContent='снег '+(active?'вкл':'выкл');document.querySelectorAll('.flake').forEach(el=>el.remove())}
 snow.onclick=()=>{active=!active;toggle()};toggle()
-setInterval(()=>{if(active&&!document.hidden&&(performance.now()-last)%24000<8000)flake(Math.random()*innerWidth,-24,true)},220 / 3)
+setInterval(() => {
+ if (active && !document.hidden) flake(Math.random() * innerWidth, -24, true)
+}, 220 / 3)
 let prev=0;window.onpointermove=e=>{if(active&&e.pointerType==='mouse'&&performance.now()-prev>55){prev=performance.now();flake(e.clientX,e.clientY,false)}}
